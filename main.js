@@ -53,7 +53,7 @@
       : `mailto:${C.contacto.correo}?subject=${encodeURIComponent(T.contacto.asunto)}&body=${encodeURIComponent(msg)}`;
   const setChat = (a, msg) => {
     a.href = chatUrl(msg);
-    if (C.contacto.whatsapp) { a.target = "_blank"; a.rel = "noopener"; }
+    if (C.contacto.whatsapp) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
     return a;
   };
   $$('[data-wa="general"]').forEach((a) => setChat(a, T.contacto.general));
@@ -200,12 +200,13 @@
     scene("edicion", [el("div", { class: "timeline" }, still(P.montaje), still(P.audio, "wave"), el("i", {}))],
       el("button", { class: "btn white", type: "button", "aria-label": `${T.trabajos.ver}: ${T.videos[P.video]}`, onclick: () => open(video(P.video)) }, icon("play"), T.trabajos.ver)));
 
-  const ext = (url, name, cls) => el("a", { href: url, target: "_blank", rel: "noopener", class: cls }, name);
+  // Solo enlaces https: un "javascript:" pegado por error en config.js no llega a la página.
+  const ext = (url, name, cls) => /^https:\/\//i.test(url) && el("a", { href: url, target: "_blank", rel: "noopener noreferrer", class: cls }, name);
   const ig = C.redes.find((r) => r.nombre === "Instagram" && r.url);
   $("#yt").append(...(C.youtube.length
-    ? C.youtube.map((y) => ext(y.url, y.titulo, "btn ghost"))
+    ? C.youtube.map((y) => ext(y.url, y.titulo, "btn ghost")).filter(Boolean)
     : [el("span", { class: "pill" }, T.youtube.pronto), ig && ext(ig.url, T.youtube.seguir, "link")].filter(Boolean)));
-  $("#redes").append(...C.redes.filter((r) => r.url).map((r) => ext(r.url, r.nombre)));
+  $("#redes").append(...C.redes.filter((r) => r.url).map((r) => ext(r.url, r.nombre)).filter(Boolean));
   const col = (title, ...links) => el("div", {}, el("h2", {}, title), ...links);
   const to = (href, name) => el("a", { href }, name);
   $("#foot-cols").append(
@@ -233,9 +234,10 @@
   chips($("#tipos"), deps, (id) => (tipo = id));
   $("#composer").addEventListener("submit", (e) => {
     e.preventDefault();
-    const idea = $("#idea").value.trim();
+    // Fuera caracteres de control e invisibles; después encodeURIComponent protege el enlace.
+    const idea = $("#idea").value.replace(/[^\P{C}\n\u200D]/gu, "").trim().slice(0, 600).replace(/\p{Cs}/gu, "");
     const url = chatUrl(dep(tipo).mensaje + (idea ? `\n\n${idea}` : ""));
-    C.contacto.whatsapp ? window.open(url, "_blank", "noopener") : (location.href = url);
+    C.contacto.whatsapp ? window.open(url, "_blank", "noopener,noreferrer") : (location.href = url);
   });
 
   /* ---------- Menú ---------- */
