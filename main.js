@@ -119,6 +119,7 @@
   };
   visor.addEventListener("close", () => { JaraPlayer.unload(); syncAll(); });
   visor.addEventListener("click", (e) => e.target === visor && visor.close());
+  $("#hero-ad").addEventListener("click", () => open(video(C.portada)));
   $("#cerrar").addEventListener("click", () => visor.close());
 
   /* ---------- Tarjetas de video ---------- */

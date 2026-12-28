@@ -28,6 +28,7 @@ window.I18N = {
       texto: "Soy Jara. Hago anuncios y animación con IA generativa, y los termino en edición como cualquier película.",
       cta: "Escríbeme por WhatsApp",
       ver: "Ver trabajos",
+      anuncio: "Ver el anuncio",
       pausar: "Pausar videos",
       reanudar: "Reanudar videos",
     },
@@ -60,6 +61,7 @@ window.I18N = {
     reproductor: { reproducir: "Reproducir", pausar: "Pausar", velocidad: "Velocidad", silenciar: "Silenciar", activarSonido: "Activar sonido", volumen: "Volumen", avance: "Avance del video", tiempo: "Cambiar entre tiempo transcurrido y restante", completa: "Pantalla completa", salirCompleta: "Salir de pantalla completa" },
     // No se ven en la página: describen cada video a los lectores de pantalla.
     videos: {
+      iphone: "Una alfombra roja, cien cámaras y un solo teléfono.",
       "pit-stop": "La carrera se decide en boxes, con una lata fría.",
       sunflower: "Dos desconocidos cruzan la ciudad para volver al mismo café.",
       tren: "Tres bandidos abren la caja fuerte y encuentran un colchón.",
@@ -120,6 +122,7 @@ window.I18N = {
       texto: "I'm Jara. I make ads and animation with generative AI, then finish them in the edit like any other film.",
       cta: "Message me on WhatsApp",
       ver: "See the work",
+      anuncio: "Watch the ad",
       pausar: "Pause videos",
       reanudar: "Resume videos",
     },
@@ -152,6 +155,7 @@ window.I18N = {
     reproductor: { reproducir: "Play", pausar: "Pause", velocidad: "Playback speed", silenciar: "Mute", activarSonido: "Unmute", volumen: "Volume", avance: "Video progress", tiempo: "Switch between elapsed and remaining time", completa: "Full screen", salirCompleta: "Exit full screen" },
     // No se ven en la página: describen cada video a los lectores de pantalla.
     videos: {
+      iphone: "A red carpet, a hundred cameras and a single phone.",
       "pit-stop": "The race is decided in the pits, with one cold can.",
       sunflower: "Two strangers cross the city to get back to the same café.",
       tren: "Three outlaws crack the safe and find a mattress.",

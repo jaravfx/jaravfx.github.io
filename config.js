@@ -21,6 +21,10 @@ window.CONFIG = {
   // Ejemplo: { titulo: "Cómo hice el anuncio de F1", url: "https://youtu.be/..." }
   youtube: [],
 
+  // PORTADA: id del video que abre el botón de la primera pantalla.
+  // El fondo son hero.mp4 (computador) y hero-movil.mp4 (celular), en assets/video.
+  portada: "iphone",
+
   /* DEPARTAMENTOS
      Para agregar uno (por ejemplo, bienes raíces):
        1. Copia un bloque de aquí y cámbiale el id: "inmobiliaria".
@@ -33,7 +37,11 @@ window.CONFIG = {
     {
       id: "anuncios",
       principal: "pit-stop",
-      lateral: { video: "mancha" },
+      lateral: {
+        video: "iphone",
+        loop: "assets/video/hero-movil.mp4",
+        poster: "assets/img/hero-movil.webp",
+      },
     },
     {
       id: "animacion",
@@ -53,6 +61,15 @@ window.CONFIG = {
      Los videos no llevan título a la vista. En i18n.js, videos.<id> es una
      descripción corta que solo leen los lectores de pantalla. */
   videos: [
+    {
+      id: "iphone",
+      departamento: "anuncios",
+      loop: "assets/video/iphone-loop.mp4",
+      completo: "assets/video/iphone.mp4",
+      poster: "assets/img/iphone.webp",
+      duracion: "0:22",
+      concepto: true,
+    },
     {
       id: "pit-stop",
       departamento: "anuncios",

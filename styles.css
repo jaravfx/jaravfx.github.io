@@ -120,8 +120,16 @@ h1, h2, h3 { text-wrap: balance; }
 .hero { position: relative; display: grid; align-items: end; min-height: 100svh; padding: 100px var(--pad) 36px; overflow: hidden; background: var(--low); }
 .hero > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #0F1113 0%, #0F1113D9 28%, #0F111300 72%); }
+/* En celular el video va arriba, bajo el menú, para que el título no tape a la protagonista. */
+@media (max-width: 700px) {
+  .hero > video { inset: 48px 0 auto; height: auto; aspect-ratio: 3/4; max-height: 72svh; object-position: 50% 0; -webkit-mask-image: linear-gradient(#000 60%, #0000); mask-image: linear-gradient(#000 60%, #0000); }
+  .hero::after { background: linear-gradient(0deg, #0F1113 0%, #0F1113B3 42%, #0F111300 66%); }
+}
 .hero-copy { position: relative; z-index: 1; display: grid; gap: 14px; max-width: 860px; }
 .hero .row { margin-top: 8px; }
+.hero-ad { display: flex; align-items: center; gap: 8px; justify-self: start; min-height: 40px; padding: 5px 14px 5px 6px; border: 1px solid var(--line-2); border-radius: 10px; background: #0000008C; color: var(--strong); font-weight: 600; font-size: 14px; transition: background .18s, border-color .18s; }
+.hero-ad:hover { background: var(--container-highest); border-color: var(--ion); }
+.hero-ad svg { width: 16px; height: 16px; margin-right: -2px; }
 .pause { position: absolute; z-index: 2; right: var(--pad); top: 76px; background: #0000008C; }
 
 /* ---------- Secciones ---------- */
@@ -338,6 +346,8 @@ dialog:has(.idle) .close:not(:hover, :focus-visible) { opacity: 0; }
   .mega a:hover { background: var(--container-highest); }
 
   .hero { padding-bottom: 56px; }
+  /* El video es 4:3: va a la derecha, completo, y se funde con el fondo negro para dejarle aire al título. */
+  .hero > video { left: auto; right: -7%; width: max(74%, min(107%, 133.4svh)); -webkit-mask-image: linear-gradient(90deg, #0000, #000 34%); mask-image: linear-gradient(90deg, #0000, #000 34%); }
   .hero::after { background: linear-gradient(0deg, #0F1113 0%, #0F111300 45%), linear-gradient(90deg, #0F1113D9 0%, #0F111300 62%); }
   .hero-copy { gap: 16px; }
   .pause { top: auto; bottom: 56px; }
